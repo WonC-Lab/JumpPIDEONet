@@ -62,7 +62,8 @@ class PIDEInfinitesimalGenerator(nn.Module):
         )[0]  # [B, N]
         
         # Drift term: (r - q_i - \lambda k_i) S_i
-        drift = (self.r - self.q - self.jump_op.intensity * self.jump_op.k_jump).unsqueeze(0) * S  # [B, N]
+        drift_coef = (self.r - self.q - self.jump_op.intensity * self.jump_op.k_jump.to(S.device)).unsqueeze(0)
+        drift = drift_coef * S  # [B, N]
         drift_term = torch.sum(drift * grad_V, dim=1, keepdim=True)  # [B, 1]
         
         # 3. Second spatial derivatives (Gamma) d^2V / dS_i dS_j
@@ -74,7 +75,8 @@ class PIDEInfinitesimalGenerator(nn.Module):
             )[0]  # [B, N]
             
             for j in range(self.num_assets):
-                diff_term += 0.5 * self.cov_matrix[i, j] * S[:, i:i+1] * S[:, j:j+1] * grad_2_i[:, j:j+1]
+                cov_ij = self.cov_matrix[i, j].to(S.device)
+                diff_term += 0.5 * cov_ij * S[:, i:i+1] * S[:, j:j+1] * grad_2_i[:, j:j+1]
                 
         # 4. Discount term -r V
         discount_term = -self.r * V

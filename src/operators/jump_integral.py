@@ -34,7 +34,9 @@ class NonLocalJumpIntegralOperator(nn.Module):
         Returns shape: [batch_size, num_samples, num_assets]
         """
         eps = torch.randn(batch_size, self.num_samples, self.num_assets, device=device)
-        y = self.mu_j.unsqueeze(0).unsqueeze(0) + self.sigma_j.unsqueeze(0).unsqueeze(0) * eps
+        mu = self.mu_j.to(device).unsqueeze(0).unsqueeze(0)
+        sigma = self.sigma_j.to(device).unsqueeze(0).unsqueeze(0)
+        y = mu + sigma * eps
         return torch.exp(y)
 
     def forward(self, option_net: nn.Module, t: torch.Tensor, S: torch.Tensor) -> torch.Tensor:
