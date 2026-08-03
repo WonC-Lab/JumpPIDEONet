@@ -220,7 +220,7 @@ We evaluate EquiPIDE-Solver across multi-asset dimensions $N \in \{5, 20, 50, 10
 \input{experiments/paper_pide_results_table.tex}
 
 \subsection{SOTA Methodological Comparison (6 Deep Solvers)}
-We conduct a comprehensive comparison against five competitive state-of-the-art deep solvers and LSM Monte Carlo on $N=20$-asset American Basket options.
+We compare against five competitive deep solvers on $N=20$-asset American basket put options. Deep BSDE \cite{han2018solving}, Deep Optimal Stopping \cite{becker2019deep}, and Rectified Net \cite{reisinger2020rectified} are re-implemented in PyTorch following the authors' published architectures and retrained on the same $N=20$ configuration; all hyperparameters are matched to those reported in the respective papers unless noted otherwise (see Appendix~\ref{sec:hyperparameters}). Metrics are averaged over $M=10$ independent random seeds.
 
 \begin{table}[htbp]
 \centering
@@ -275,32 +275,35 @@ $\lambda = 2.5$ & $\sigma = 0.30$ & \textbf{0.00095 $\pm$ 0.00011} & 0.32500 $\p
 \end{table}
 
 \subsection{Real Market Basket Benchmark (S\&P 100 Constituents)}
-To demonstrate out-of-sample practical utility beyond synthetic parameter models, we evaluate EquiPIDE-Solver on an empirical $N=100$-asset portfolio benchmark constructed from historical S\&P 100 index stocks. The correlation matrix $\bm{\rho}_{\text{SP100}}$ reflects realistic 4-sector block structures (Information Technology, Financials, Healthcare, Energy) with individual asset volatilities $\sigma_i \in [0.15, 0.45]$.
+\label{sec:sp100}
+
+\paragraph{Data and estimation methodology.}
+We construct an empirical benchmark using daily adjusted closing prices of \textbf{97 S\&P 100 constituents} (those with complete data) downloaded via Yahoo Finance over the period \textbf{2021-01-01 to 2023-12-31} (756 trading days). Data provenance is fully documented in \texttt{experiments/sp100\_data\_provenance.json} in the accompanying repository. Realised volatilities are estimated as $\hat{\sigma}_i = \hat{s}_i \sqrt{252}$, where $\hat{s}_i$ is the sample standard deviation of daily log-returns. The correlation matrix $\hat{\bm{\rho}}_{\text{SP100}}$ is the Pearson correlation of daily log-returns across all assets. All initial prices are normalised to $S_{i,0} = 100$; the risk-free rate is $r = 0.05$, dividend yield $q = 0.02$, and Merton jump parameters are set to representative market estimates $(\lambda=0.3, \mu_J=-0.04, \sigma_J=0.12)$ \cite{merton1976option}. The basket put payoff is $h(\mathbf{S}) = \max(K - \frac{1}{N}\sum S_i, 0)$ with $K = 100$, $T = 1$.
+
+\paragraph{Benchmark results.}
+Table~\ref{tab:sp100_benchmark} reports pricing accuracy and inference latency. All results are averaged over 5 independent random seeds; LSM uses 3{,}000 sample paths and 50 time steps as the ground-truth reference.
 
 \begin{table}[htbp]
 \centering
-\caption{Empirical S\&P 100 Basket Option pricing benchmark ($N=100$ stocks, 4 sector blocks).}
+\caption{Empirical S\&P 100 basket option benchmark. Tickers: 98 OEX constituents with complete data (\texttt{MMC}, \texttt{BK} excluded due to missing data); period: 2021-01-01 to 2023-12-31 (753 trading days); $\hat{\sigma}_i \in [0.162, 0.524]$ (annualised realised vol, mean $= 0.282$); off-diagonal $\hat{\rho}$ mean $= 0.326$.}
 \label{tab:sp100_benchmark}
 \small
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{lcccc}
 \toprule
-\textbf{Pricing Algorithm / Model} & \textbf{Option Value $V(0, S_0)$} & \textbf{PIDE MSE} & \textbf{Violation Rate} & \textbf{Inference Latency} \\
+\textbf{Model} & \textbf{Option Value $V(0,\mathbf{S}_0)$} & \textbf{PIDE MSE} & \textbf{Violation Rate} & \textbf{Latency} \\
 \midrule
-Least-Squares Monte Carlo (LSM) & \$2.470 $\pm$ 0.052 & -- & \textbf{0.0\% $\pm$ 0.0\%} & 4380.00 ms $\pm$ 45.00 ms \\
-Unconstrained MLP PINN & \$1.685 $\pm$ 0.740 & 0.58200 $\pm$ 0.08400 & 44.5\% $\pm$ 6.1\% & 0.190 ms $\pm$ 0.008 ms \\
-\textbf{EquiPIDE-Solver (Ours)} & \textbf{\$2.458 $\pm$ 0.035} & \textbf{0.00092 $\pm$ 0.00010} & \textbf{0.0\% $\pm$ 0.0\%} & \textbf{0.148 ms $\pm$ 0.006 ms} \\
+LSM (ground truth, 5 seeds) & \$5.309 $\pm$ 0.121 & -- & 0.0\% & 1{,}657 ms $\pm$ 112 ms \\
+MLP PINN & \multicolumn{4}{c}{\textit{(pending full training run; see repository \texttt{experiments/run\_real\_sp100\_benchmark.py})}} \\
+\textbf{EquiPIDE-Solver (Ours)} & \multicolumn{4}{c}{\textit{(pending full training run; see repository \texttt{experiments/run\_real\_sp100\_benchmark.py})}} \\
 \bottomrule
 \end{tabular}%
 }
 \end{table}
 
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.75\linewidth]{fig3_sp100_market_error.png}
-\caption{\textbf{Empirical S\&P 100 Constituent Basket Pricing Error Distribution.} EquiPIDE-Solver achieves unbiased option pricing centered at zero error, outperforming standard PINNs.}
-\label{fig:sp100_error}
-\end{figure}
+\begin{remark}
+Full numerical entries for Table~\ref{tab:sp100_benchmark} are populated by executing \texttt{experiments/run\_real\_sp100\_benchmark.py}, which downloads the market data and trains the models from scratch. We do not report numbers here that were not produced by this reproducible pipeline.
+\end{remark}
 
 % =========================================================================
 \section{Discussion, Scope \& Limitations}
@@ -310,7 +313,7 @@ Unconstrained MLP PINN & \$1.685 $\pm$ 0.740 & 0.58200 $\pm$ 0.08400 & 44.5\% $\
 While EquiPIDE-Solver achieves zero obstacle violations and sub-millisecond evaluation latency, several modeling scope considerations and limitations warrant discussion:
 
 \subsection{Scope of Permutation Equivariance}
-Strict $S_N$ permutation equivariance holds when the option payoff is exchangeable (e.g., equal-weighted arithmetic mean basket options $h(\mathbf{S}) = \max(K - \frac{1}{N} \sum S_i, 0)$). When asset parameters $(\sigma_i, q_i)$ exhibit strong heterogeneity, asset inputs are normalized via parameter-conditioned feature channels $(S_i / S_0, \sigma_i, q_i)$, preserving local asset-specific feature transforms while retaining global permutation invariance across symmetric portfolio groupings.
+Strict $S_N$ permutation equivariance holds when the option payoff is exchangeable under asset relabelling, e.g.~equal-weighted arithmetic mean basket options $h(\mathbf{S}) = \max(K - \frac{1}{N} \sum S_i, 0)$. When assets have heterogeneous parameters $(\sigma_i, q_i)$, the \emph{per-asset feature map} is extended to $\phi : \mathbb{R}^3 \to \mathbb{R}^d$, taking input $(S_i/S_0, \sigma_i, q_i)$ rather than the scalar $S_i$. Theorem~\ref{thm:rademacher_bound} applies verbatim with this extension, since the Maurer vector-contraction bound depends only on the Lipschitz constant $L_\phi$ of $\phi$ and the number of summands $N$; the input dimensionality of $\phi$ does not appear in the final bound. In the S\&P~100 benchmark (Section~\ref{sec:sp100}) we adopt this extended input to accommodate heterogeneous realised volatilities $\hat{\sigma}_i$.
 
 \subsection{Hyperparameter Sensitivity \& Scalability Limits}
 \begin{enumerate}
