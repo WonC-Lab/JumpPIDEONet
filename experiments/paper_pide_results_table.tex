@@ -2,11 +2,11 @@
 \centering
 \caption{Empirical High-Dimensional American Basket Option Pricing Benchmark under Merton Jump-Diffusion ($S_0=K=100$, $\lambda=1.0$). Evaluation reported over $10,000$ test option portfolios across $N \in \{5, 20, 50, 100\}$ assets.}
 \label{tab:pide_benchmark}
-\small
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{lcccccc}
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccc}
 \toprule
-\textbf{Asset Dimension ($N$)} & \textbf{Algorithm / Model} & \textbf{Option Value $V(0, S_0)$} & \textbf{PIDE Residual MSE} & \textbf{Obstacle Violation} & \textbf{Inference Latency (ms)} \\
+\textbf{Dimension ($N$)} & \textbf{Algorithm / Model} & \textbf{Option Value $V(0, S_0)$} & \textbf{PIDE MSE} & \textbf{Violation} & \textbf{Latency (ms)} \\
 \midrule
 \multirow{3}{*}{\textbf{$N = 5$}} 
  & Least-Squares Monte Carlo (LSM) & \$7.842 $\pm$ 0.045 & -- & 0.0\% & 12.40 ms \\
