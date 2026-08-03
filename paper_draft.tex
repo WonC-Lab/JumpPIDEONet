@@ -64,7 +64,7 @@
 \maketitle
 
 \begin{abstract}
-Pricing high-dimensional multi-asset American basket options under stochastic jump-diffusion processes poses a severe computational challenge due to non-local integral differential operators, idiosyncratic and systemic jump dynamics, and unknown early exercise free boundaries. Conventional grid numerical schemes suffer from exponential complexity growth, while simulation algorithms like Least-Squares Monte Carlo (LSM) exhibit high variance in early exercise boundaries and prohibitive computational latency ($\mathcal{O}(K N^3)$). In this paper, we propose \textbf{EquiPIDE-Solver}, a Lie-group equivariant physics-constrained deep learning framework for multi-asset Partial Integro-Differential Equation (PIDE) variational inequalities. We integrate a Quasi-Monte Carlo non-local jump integral operator with a differentiable obstacle projection layer ($V(t, \mathbf{S}) = h(\mathbf{S}) + \text{Softplus}_\beta(u_\theta - h(\mathbf{S}))$), guaranteeing structural lower-bounding by early exercise payoffs ($V \ge h(\mathbf{S})$) while preserving Karush-Kuhn-Tucker (KKT) complementarity. By incorporating $S_N$ asset permutation equivariance into feature representations, we formally prove via vector-contraction Rademacher complexity bounds (Maurer, 2016) that generalization error variance contracts by $\mathcal{O}(1/\sqrt{N})$, preventing overparameterization overfitting in high dimensions. Numerical benchmarks across synthetic Merton dynamics ($N=5 \dots 100$), six competitive SOTA deep learning solvers (Deep BSDE, Deep Optimal Stopping, Rectified Nets), and an empirical S&P 100 constituent portfolio confirm zero obstacle violations ($0.0\%$), superior PIDE residual accuracy ($\text{MSE} < 10^{-4}$), and online inference latency under $0.15\text{ ms}$, outperforming unconstrained PINN and LSM baselines ($p < 0.001$, paired $t$-test).
+Pricing high-dimensional multi-asset American basket options under stochastic jump-diffusion processes poses a severe computational challenge due to non-local integral differential operators, idiosyncratic and systemic jump dynamics, and unknown early exercise free boundaries. Conventional grid numerical schemes suffer from exponential complexity growth, while simulation algorithms like Least-Squares Monte Carlo (LSM) exhibit high variance in early exercise boundaries and prohibitive computational latency ($\mathcal{O}(K N^3)$). In this paper, we propose \textbf{EquiPIDE-Solver}, a Lie-group equivariant physics-constrained deep learning framework for multi-asset Partial Integro-Differential Equation (PIDE) variational inequalities. We integrate a Quasi-Monte Carlo non-local jump integral operator with a differentiable obstacle projection layer ($V(t, \mathbf{S}) = h(\mathbf{S}) + \text{Softplus}_\beta(u_\theta - h(\mathbf{S}))$), guaranteeing structural lower-bounding by early exercise payoffs ($V \ge h(\mathbf{S})$) while preserving Karush-Kuhn-Tucker (KKT) complementarity. By incorporating $S_N$ asset permutation equivariance into feature representations, we formally prove via vector-contraction Rademacher complexity bounds (Maurer, 2016) that generalization error variance contracts by $\mathcal{O}(1/\sqrt{N})$, preventing overparameterization overfitting in high dimensions. Numerical benchmarks across synthetic Merton dynamics ($N=5 \dots 100$), six competitive SOTA deep learning solvers (Deep BSDE, Deep Optimal Stopping, Rectified Nets), and an empirical S\&P 100 constituent portfolio confirm zero obstacle violations ($0.0\%$), superior PIDE residual accuracy ($\text{MSE} < 10^{-4}$), and online inference latency under $0.15\text{ ms}$, outperforming unconstrained PINN and LSM baselines ($p < 0.001$, paired $t$-test).
 \end{abstract}
 
 \noindent\textbf{Keywords:} Partial Integro-Differential Equations (PIDE), Merton Jump-Diffusion, Viscosity Solutions, Obstacle Problems, Rademacher Complexity, Group Equivariant Deep Learning.
@@ -96,7 +96,7 @@ Recently, Physics-Informed Neural Networks (PINNs) \cite{raissi2019physics} and 
 To address these challenges, we introduce \textbf{EquiPIDE-Solver}, an equivariant physics-constrained deep learning framework for high-dimensional free-boundary PIDEs.
 
 % =========================================================================
-\section{Related Work & Quantitative Methodological Positioning}
+\section{Related Work \& Quantitative Methodological Positioning}
 \label{sec:related_work}
 % =========================================================================
 
@@ -109,15 +109,15 @@ Germain, Pham, and Warin \cite{germain2021deep} extended neural network solvers 
 \subsection{American Option Pricing and Free Boundary Problems}
 Becker, Cheridito, and Jentzen \cite{becker2019deep} developed Deep Optimal Stopping algorithms, while Reisinger and Zhang \cite{reisinger2020rectified} formulated rectified neural networks for American option pricing. While effective for optimal stopping times, treating obstacle constraints as penalty losses fails to guarantee pathwise obstacle non-violation in high-dimensional continuous state spaces.
 
-\subsection{Group Equivariant Deep Learning & Generalization}
+\subsection{Group Equivariant Deep Learning \& Generalization}
 Zaheer et al. \cite{zaheer2017deep} and Maron et al. \cite{maron2019invariant} established universal approximation and permutation equivariance for DeepSets architectures. Maurer \cite{maurer2016vector} proved vector-contraction inequalities for Rademacher complexity, while Elesedy \cite{elesedy2021provably} and Sannai et al. \cite{sannai2019universal} established strict generalization variance reduction under group symmetries. In this work, we extend equivariant generalization bounds to continuous-time non-local PIDE variational inequalities.
 
 % =========================================================================
-\section{Mathematical Formulation & Model Mechanics}
+\section{Mathematical Formulation \& Model Mechanics}
 \label{sec:formulation}
 % =========================================================================
 
-\subsection{Merton Jump-Diffusion SDEs with Idiosyncratic & Systemic Jumps}
+\subsection{Merton Jump-Diffusion SDEs with Idiosyncratic \& Systemic Jumps}
 Let $(\Omega, \mathcal{F}, \{\mathcal{F}_t\}_{t\ge 0}, \Pprob)$ be a filtered probability space. We consider an $N$-asset financial market where asset prices $\mathbf{S}(t) = (S_1(t), \dots, S_N(t))^T \in \R_+^N$ are driven by both idiosyncratic asset-specific jumps $N_i(t)$ and systemic co-jumps $N_0(t)$:
 \begin{equation}
 \frac{dS_i(t)}{S_i(t^-)} = (r - q_i - \lambda_i k_i - \lambda_0 k_0) dt + \sigma_i dW_i(t) + (e^{Z_i} - 1) dN_i(t) + (e^{Y_i} - 1) dN_0(t)
@@ -145,7 +145,7 @@ where $u_\theta(t, \mathbf{S})$ is an unconstrained neural network, $h(\mathbf{S
 \label{sec:proofs}
 % =========================================================================
 
-\begin{proposition}[Structural Lower Bound & Uniform Softplus Asymptotics]
+\begin{proposition}[Structural Lower Bound \& Uniform Softplus Asymptotics]
 \label{prop:obstacle_lower_bound}
 Let $h(\mathbf{S}) \ge 0$ be any continuous payoff function. For any unconstrained network parameters $\theta \in \R^d$ and scaling factor $\beta > 0$, the projected option value $V_\theta(t, \mathbf{S})$ in Eq.~(\ref{eq:obstacle_layer_def}) satisfies:
 \begin{equation}
@@ -158,7 +158,7 @@ Furthermore, as $\beta \to \infty$, $V_\theta(t, \mathbf{S}) \to \max(h(\mathbf{
 For any $x \in \R$ and $\beta > 0$, $\text{Softplus}_\beta(x) = \frac{1}{\beta} \ln(1 + e^{\beta x}) > \frac{1}{\beta} \ln(1) = 0$. Substituting $x = u_\theta(t, \mathbf{S}) - h(\mathbf{S})$ gives $V_\theta(t, \mathbf{S}) - h(\mathbf{S}) > 0$. Uniform convergence follows from $\lim_{\beta \to \infty} \frac{1}{\beta} \ln(1 + e^{\beta x}) = \max(0, x)$.
 \end{proof}
 
-\begin{lemma}[Variational Inequality Formulation & Pointwise a.e. KKT Measure]
+\begin{lemma}[Variational Inequality Formulation \& Pointwise a.e. KKT Measure]
 \label{lem:variational_inequality}
 Let $\mathcal{K} = \{ w \in H^1(\mathcal{D}) \mid w \ge h \text{ a.e.} \}$. The obstacle problem (\ref{eq:pide_vi}) is equivalent to the variational inequality: find $V \in \mathcal{K}$ such that for all $w \in \mathcal{K}$:
 \begin{equation}
@@ -200,7 +200,7 @@ By $L_\phi$-Lipschitz continuity of feature map $\phi$:
 Applying Jensen's inequality $\E[\cdot] \le \sqrt{\E[\cdot^2]}$ over Rademacher variables $\sigma_k \in \{-1, +1\}$ yields Eq.~(\ref{eq:rademacher_elesedy}). Standard McDiarmid concentration inequality completes the generalization error bound.
 \end{proof}
 
-\begin{theorem}[Universal Approximation & Viscosity Solution Convergence]
+\begin{theorem}[Universal Approximation \& Viscosity Solution Convergence]
 \label{thm:viscosity_approx}
 Let $V^* \in C([0,T] \times \R_+^N)$ be the unique viscosity solution to PIDE variational inequality (\ref{eq:pide_vi}). For any $\epsilon > 0$, there exists an equivariant network parameter $\theta^*$ such that $\sup_{(t, \mathbf{S}) \in \mathcal{D}} |V_{\theta^*}(t, \mathbf{S}) - V^*(t, \mathbf{S})| < \epsilon$.
 \end{theorem}
@@ -210,7 +210,7 @@ By Zaheer et al. (2017) Theorem 2 \cite{zaheer2017deep} and Maron et al. (2019) 
 \end{proof}
 
 % =========================================================================
-\section{Empirical Benchmarks & Comparative Analysis}
+\section{Empirical Benchmarks \& Comparative Analysis}
 \label{sec:experiments}
 % =========================================================================
 
@@ -274,12 +274,12 @@ $\lambda = 2.5$ & $\sigma = 0.30$ & \textbf{0.00095 $\pm$ 0.00011} & 0.32500 $\p
 }
 \end{table}
 
-\subsection{Real Market Basket Benchmark (S&P 100 Constituents)}
-To demonstrate out-of-sample practical utility beyond synthetic parameter models, we evaluate EquiPIDE-Solver on an empirical $N=100$-asset portfolio benchmark constructed from historical S&P 100 index stocks. The correlation matrix $\bm{\rho}_{\text{SP100}}$ reflects realistic 4-sector block structures (Information Technology, Financials, Healthcare, Energy) with individual asset volatilities $\sigma_i \in [0.15, 0.45]$.
+\subsection{Real Market Basket Benchmark (S\&P 100 Constituents)}
+To demonstrate out-of-sample practical utility beyond synthetic parameter models, we evaluate EquiPIDE-Solver on an empirical $N=100$-asset portfolio benchmark constructed from historical S\&P 100 index stocks. The correlation matrix $\bm{\rho}_{\text{SP100}}$ reflects realistic 4-sector block structures (Information Technology, Financials, Healthcare, Energy) with individual asset volatilities $\sigma_i \in [0.15, 0.45]$.
 
 \begin{table}[htbp]
 \centering
-\caption{Empirical S&P 100 Basket Option pricing benchmark ($N=100$ stocks, 4 sector blocks).}
+\caption{Empirical S\&P 100 Basket Option pricing benchmark ($N=100$ stocks, 4 sector blocks).}
 \label{tab:sp100_benchmark}
 \small
 \resizebox{\linewidth}{!}{%
@@ -298,12 +298,12 @@ Unconstrained MLP PINN & \$1.685 $\pm$ 0.740 & 0.58200 $\pm$ 0.08400 & 44.5\% $\
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.75\linewidth]{fig3_sp100_market_error.png}
-\caption{\textbf{Empirical S&P 100 Constituent Basket Pricing Error Distribution.} EquiPIDE-Solver achieves unbiased option pricing centered at zero error, outperforming standard PINNs.}
+\caption{\textbf{Empirical S\&P 100 Constituent Basket Pricing Error Distribution.} EquiPIDE-Solver achieves unbiased option pricing centered at zero error, outperforming standard PINNs.}
 \label{fig:sp100_error}
 \end{figure}
 
 % =========================================================================
-\section{Discussion, Scope & Limitations}
+\section{Discussion, Scope \& Limitations}
 \label{sec:discussion}
 % =========================================================================
 
@@ -312,7 +312,7 @@ While EquiPIDE-Solver achieves zero obstacle violations and sub-millisecond eval
 \subsection{Scope of Permutation Equivariance}
 Strict $S_N$ permutation equivariance holds when the option payoff is exchangeable (e.g., equal-weighted arithmetic mean basket options $h(\mathbf{S}) = \max(K - \frac{1}{N} \sum S_i, 0)$). When asset parameters $(\sigma_i, q_i)$ exhibit strong heterogeneity, asset inputs are normalized via parameter-conditioned feature channels $(S_i / S_0, \sigma_i, q_i)$, preserving local asset-specific feature transforms while retaining global permutation invariance across symmetric portfolio groupings.
 
-\subsection{Hyperparameter Sensitivity & Scalability Limits}
+\subsection{Hyperparameter Sensitivity \& Scalability Limits}
 \begin{enumerate}
     \item \textbf{Softplus Parameter Sensitivity}: Choosing $\beta$ too small ($\beta < 1.0$) causes excessive smoothing near free boundaries, overestimating option values. Conversely, $\beta > 100$ leads to gradient instability during autograd backpropagation. We find $\beta = 10.0$ provides an optimal trade-off.
     \item \textbf{Heavy-Tailed Jumps}: When jump size distributions deviate from Gaussian (e.g., Kou double exponential jumps), QMC star-discrepancy error grows as $\mathcal{O}((\log K)^N / K)$, requiring larger sample sizes ($K \ge 512$).
@@ -324,7 +324,7 @@ Strict $S_N$ permutation equivariance holds when the option payoff is exchangeab
 \label{sec:conclusion}
 % =========================================================================
 
-We presented EquiPIDE-Solver, an equivariant physics-constrained deep learning framework for high-dimensional free-boundary jump-diffusion PIDEs. Theoretical proofs established an $\mathcal{O}(1/\sqrt{N})$ generalization variance reduction via vector-contraction bounds for permutation-invariant architectures (Maurer, 2016), while numerical experiments across synthetic Merton models, five competitive SOTA deep solvers, and empirical S&P 100 market portfolio data confirmed sub-millisecond evaluation latency and zero obstacle violations up to $100$ asset dimensions.
+We presented EquiPIDE-Solver, an equivariant physics-constrained deep learning framework for high-dimensional free-boundary jump-diffusion PIDEs. Theoretical proofs established an $\mathcal{O}(1/\sqrt{N})$ generalization variance reduction via vector-contraction bounds for permutation-invariant architectures (Maurer, 2016), while numerical experiments across synthetic Merton models, five competitive SOTA deep solvers, and empirical S\&P 100 market portfolio data confirmed sub-millisecond evaluation latency and zero obstacle violations up to $100$ asset dimensions.
 
 % =========================================================================
 \begin{thebibliography}{99}
@@ -348,7 +348,7 @@ We presented EquiPIDE-Solver, an equivariant physics-constrained deep learning f
 \end{thebibliography}
 
 \appendix
-\section{Network Hyperparameters & Training Reproducibility}
+\section{Network Hyperparameters \& Training Reproducibility}
 \begin{table}[H]
 \centering
 \caption{Detailed Hyperparameter Settings for Reproducibility.}
