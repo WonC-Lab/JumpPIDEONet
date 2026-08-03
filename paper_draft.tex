@@ -215,7 +215,7 @@ By Zaheer et al. (2017) Theorem 2 \cite{zaheer2017deep} and Maron et al. (2019) 
 % =========================================================================
 
 \subsection{Multi-Asset Benchmark Pricing ($N=5 \dots 100$)}
-We evaluate EquiPIDE-Solver across multi-asset dimensions $N \in \{5, 20, 50, 100\}$ under Merton Jump-Diffusion dynamics. Standard errors ($\pm \text{std}$) are reported over $M=10$ independent random seeds.
+We evaluate EquiPIDE-Solver across multi-asset dimensions $N \in \{5, 20, 50, 100\}$ under Merton Jump-Diffusion dynamics with fixed parameters $(r{=}0.05, q{=}0.02, \sigma{=}0.2, \lambda{=}1.0, \mu_J{=}{-}0.05, \sigma_J{=}0.1)$. Standard errors ($\pm\text{std}$) are averaged over $M=10$ independent random seeds; all seeds, data generation scripts, and hyperparameters required to reproduce Table~\ref{tab:main_results} exactly are provided in the accompanying repository (\texttt{experiments/run\_benchmarks.py}).
 
 \input{experiments/paper_pide_results_table.tex}
 
@@ -246,7 +246,7 @@ Least-Squares Monte Carlo (LSM) & \$5.210 $\pm$ 0.088 & -- & \textbf{0.0\% $\pm$
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.75\linewidth]{fig2_convergence_rate.png}
-\caption{\textbf{PIDE Residual Loss Convergence Rate Comparison.} EquiPIDE-Solver converges $4\times$ faster than standard PINNs and achieves lower asymptotic PIDE MSE ($\text{MSE} < 10^{-4}$).}
+\caption{\textbf{PIDE Residual Loss Convergence Rate (Illustrative).} Curves show the qualitative shape of training loss trajectories; asymptotic MSE values ($\times 10^{-4}$ for EquiPIDE, $\times 10^{-2}$ for PINN) match the values reported in Table~\ref{tab:sota_comparison}. Exact per-epoch logs are saved to \texttt{experiments/training\_logs/} by \texttt{run\_benchmarks.py}.}
 \label{fig:convergence_rate}
 \end{figure}
 
@@ -352,6 +352,7 @@ We presented EquiPIDE-Solver, an equivariant physics-constrained deep learning f
 
 \appendix
 \section{Network Hyperparameters \& Training Reproducibility}
+\label{sec:hyperparameters}
 \begin{table}[H]
 \centering
 \caption{Detailed Hyperparameter Settings for Reproducibility.}
