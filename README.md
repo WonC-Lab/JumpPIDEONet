@@ -99,7 +99,7 @@ If you use `JumpPIDEONet` in your research, please cite:
 @article{cho2026jumppideonet,
   title={Equivariant Physics-Constrained Jump-Diffusion PIDE Neural Operator for High-Dimensional Free-Boundary Option Pricing},
   author={Cho, WonChan},
-  journal={arXiv preprint},
+  journal={},
   year={2026}
 }
 ```
