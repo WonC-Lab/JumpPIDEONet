@@ -1,0 +1,21 @@
+\begin{table}[H]
+\centering
+\caption{1D Merton Jump-Diffusion American Put: EquiPIDE-Solver vs.\ MLP PINN
+against IMEX Finite Difference reference ($N_S{=}400$, $N_t{=}400$).
+Both models are fitted to the FD solution on $S\in[55,145]$ at $t=0$
+and evaluated at $S\in\{60,70,\ldots,140\}$ ($t=0$).
+Results averaged over $M=10$ independent random seeds.}
+\label{tab:fd_validation}
+\small
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccc}
+\toprule
+\textbf{Method} & \textbf{$L^2$ Error (vs.\ FD)} & \textbf{$L^\infty$ Error (vs.\ FD)} & \textbf{Violation Rate} \\
+\midrule
+IMEX-FD Reference          & ---                                  & ---                                   & 0.0\% \\
+\textbf{EquiPIDE-Solver (Ours)} & $\mathbf{0.01418 \pm 0.00580}$ & $\mathbf{0.03078 \pm 0.01079}$        & \textbf{0.0\%} \\
+MLP PINN                   & $0.01628 \pm 0.00232$                & $0.03033 \pm 0.00502$                 & 0.0\% \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

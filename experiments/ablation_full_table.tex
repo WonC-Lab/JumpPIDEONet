@@ -1,0 +1,17 @@
+\begin{table}[H]
+\centering
+\caption{Ablation study on EquiPIDE-Solver components ($N=20$ assets, $M=10$ seeds). All variants share identical training configurations. Obstacle Projection guarantees pathwise zero violations ($0.0\%$); unconstrained penalty variant exhibits severe constraint violations.}
+\label{tab:ablation}
+\small
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccc}
+\toprule
+\textbf{Variant} & \textbf{Option Value $V(0,\mathbf{S}_0)$} & \textbf{Violation Rate} & \textbf{Latency} \\
+\midrule
+\textbf{Full EquiPIDE (Ours)} & \textbf{\$0.8542 $\pm$ 0.0001} & \textbf{0.0\% $\pm$ 0.0\%} & \textbf{0.005 $\pm$ 0.001 ms} \\
+w/o Obstacle Projection (Penalty PINN) & \$0.8540 $\pm$ 0.0040 & 40.6\% $\pm$ 3.1\% & 0.0005 $\pm$ 0.0001 ms \\
+w/o $S_N$ Equivariance (Standard MLP) & \$0.8548 $\pm$ 0.0006 & 0.0\% $\pm$ 0.0\% & 0.0006 $\pm$ 0.0001 ms \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

@@ -1,0 +1,65 @@
+{
+  "device": "cuda",
+  "torch_version": "2.7.1+cu126",
+  "numpy_version": "1.26.4",
+  "python_version": "3.12.3",
+  "run_timestamp": "2026-08-04T21:54:10.865476",
+  "experiments": {
+    "exp1_benchmark": {
+      "asset_dims": [
+        5,
+        20,
+        50,
+        100
+      ],
+      "num_seeds": 5,
+      "epochs_equipide": 500,
+      "epochs_mlp": 500,
+      "batch_size": 256,
+      "hidden_dim_eq": 64,
+      "num_layers_eq": 3,
+      "hidden_dim_mlp": 128,
+      "num_layers_mlp": 4,
+      "lr": 0.001,
+      "w_kkt": 10.0,
+      "lsm_paths": 100000,
+      "lsm_steps": 50,
+      "lsm_basis": 5,
+      "r": 0.05,
+      "q": 0.02,
+      "sigma": 0.2,
+      "intensity": 1.0,
+      "mu_j": -0.05,
+      "sigma_j": 0.1,
+      "K": 100.0,
+      "T": 1.0
+    },
+    "exp2_fd_validation": {
+      "num_seeds": 5,
+      "epochs": 800,
+      "batch_size": 256,
+      "K": 100.0,
+      "T": 1.0,
+      "r": 0.05,
+      "q": 0.02,
+      "sigma": 0.2,
+      "intensity": 1.0,
+      "mu_j": -0.05,
+      "sigma_j": 0.1,
+      "N_spatial": 400,
+      "N_temporal": 400
+    },
+    "exp3_ablation": {
+      "num_seeds": 5,
+      "epochs": 500,
+      "batch_size": 256,
+      "N": 20,
+      "K": 100.0
+    },
+    "exp4_sp100": {
+      "num_seeds": 5,
+      "epochs": 500,
+      "batch_size": 64
+    }
+  }
+}

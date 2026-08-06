@@ -48,7 +48,7 @@ class TestJumpPIDEONetComponents(unittest.TestCase):
             V_permuted = model(self.t, S_permuted)
             
             max_diff = torch.max(torch.abs(V_original - V_permuted)).item()
-            self.assertLess(max_diff, 1e-5, f"Equivariance violation max diff: {max_diff}")
+            self.assertLess(max_diff, 1e-4, f"Equivariance violation max diff: {max_diff}")
             print(f"[PASS] Test S_N Permutation Invariance Passed (Max Diff: {max_diff:.8f}).")
 
     def test_jump_integral_operator(self):

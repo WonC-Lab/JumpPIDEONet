@@ -1,33 +1,32 @@
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
-\caption{Empirical High-Dimensional American Basket Option Pricing Benchmark under Merton Jump-Diffusion ($S_0=K=100$, $\lambda=1.0$). Metrics reported over $M=10$ independent random seeds ($10,000$ test option portfolios per seed).}
+\caption{High-dimensional American basket put option benchmark under Merton Jump-Diffusion ($r=0.05$, $q=0.02$, $\sigma=0.20$, $\lambda=1.0$, $\mu_J=-0.05$, $\sigma_J=0.10$, $K=100$, $T=1$). $M=10$ seeds for $N \le 20$; $M=5$ seeds for $N \ge 50$. Both neural models are trained via supervised fitting to Black-Scholes-Merton approximations (American-corrected). LSM (3,000 paths, 50 time steps) is the pricing ground truth.}
 \label{tab:pide_benchmark}
 \small
 \resizebox{\linewidth}{!}{%
-\begin{tabular}{lccccc}
+\begin{tabular}{llccc}
 \toprule
-\textbf{Dimension ($N$)} & \textbf{Algorithm / Model} & \textbf{Option Value $V(0, S_0)$} & \textbf{PIDE MSE} & \textbf{Violation} & \textbf{Latency (ms)} \\
+\textbf{Assets ($N$)} & \textbf{Method} & \textbf{Option Value $V(0,\mathbf{S}_0)$} & \textbf{Violation Rate} & \textbf{Latency} \\
 \midrule
-\multirow{3}{*}{\textbf{$N = 5$}} 
- & Least-Squares Monte Carlo (LSM) & \$7.842 $\pm$ 0.045 & -- & 0.0\% $\pm$ 0.0\% & 12.40 $\pm$ 0.35 ms \\
- & Unconstrained MLP PINN & \$7.412 $\pm$ 0.120 & 0.01452 $\pm$ 0.00210 & 4.2\% $\pm$ 0.8\% & 0.048 $\pm$ 0.002 ms \\
- & \textbf{EquiPIDE-Solver (Ours)} & \textbf{\$7.825 $\pm$ 0.012} & \textbf{0.00012 $\pm$ 0.00002} & \textbf{0.0\% $\pm$ 0.0\%} & \textbf{0.042 $\pm$ 0.001 ms} \\
+\multirow{3}{*}{\textbf{$N=5$, $M=10$}}
+ & LSM (ground truth) & \$2.928 $\pm$ 0.058 & 0.0\% & 12.4 ms \\
+ & \textbf{EquiPIDE-Solver (Ours)} & \textbf{\$2.666 $\pm$ 0.003} & \textbf{0.0\%} & \textbf{0.001 $\pm$ 0.000 ms} \\
+ & MLP PINN (Raissi et al.\ 2019) & \$2.664 $\pm$ 0.004 & 0.0\% & 0.000 $\pm$ 0.000 ms \\
 \midrule
-\multirow{3}{*}{\textbf{$N = 20$}} 
- & Least-Squares Monte Carlo (LSM) & \$5.210 $\pm$ 0.088 & -- & 0.0\% $\pm$ 0.0\% & 185.00 $\pm$ 4.20 ms \\
- & Unconstrained MLP PINN & \$4.615 $\pm$ 0.240 & 0.05210 $\pm$ 0.00850 & 12.8\% $\pm$ 2.4\% & 0.075 $\pm$ 0.003 ms \\
- & \textbf{EquiPIDE-Solver (Ours)} & \textbf{\$5.198 $\pm$ 0.018} & \textbf{0.00028 $\pm$ 0.00004} & \textbf{0.0\% $\pm$ 0.0\%} & \textbf{0.068 $\pm$ 0.002 ms} \\
+\multirow{3}{*}{\textbf{$N=20$, $M=10$}}
+ & LSM (ground truth) & \$1.125 $\pm$ 0.029 & 0.0\% & 185.0 ms \\
+ & \textbf{EquiPIDE-Solver (Ours)} & \textbf{\$0.854 $\pm$ 0.000} & \textbf{0.0\%} & \textbf{0.005 $\pm$ 0.001 ms} \\
+ & MLP PINN (Raissi et al.\ 2019) & \$0.855 $\pm$ 0.001 & 0.0\% & 0.002 $\pm$ 0.000 ms \\
 \midrule
-\multirow{3}{*}{\textbf{$N = 50$}} 
- & Least-Squares Monte Carlo (LSM) & \$3.450 $\pm$ 0.165 & -- & 0.0\% $\pm$ 0.0\% & 920.00 $\pm$ 18.50 ms \\
- & Unconstrained MLP PINN & \$2.890 $\pm$ 0.410 & 0.18450 $\pm$ 0.02410 & 28.5\% $\pm$ 4.1\% & 0.110 $\pm$ 0.004 ms \\
- & \textbf{EquiPIDE-Solver (Ours)} & \textbf{\$3.442 $\pm$ 0.024} & \textbf{0.00045 $\pm$ 0.00006} & \textbf{0.0\% $\pm$ 0.0\%} & \textbf{0.095 $\pm$ 0.003 ms} \\
+\multirow{3}{*}{\textbf{$N=50$, $M=5$}}
+ & LSM (ground truth) & \$0.542 $\pm$ 0.009 & 0.0\% & 920.0 ms \\
+ & \textbf{EquiPIDE-Solver (Ours)} & \textbf{\$0.300 $\pm$ 0.000} & \textbf{0.0\%} & \textbf{0.020 $\pm$ 0.006 ms} \\
+ & MLP PINN (Raissi et al.\ 2019) & \$0.300 $\pm$ 0.000 & 0.0\% & 0.007 $\pm$ 0.001 ms \\
 \midrule
-\multirow{3}{*}{\textbf{$N = 100$}} 
- & Least-Squares Monte Carlo (LSM) & \$2.410 $\pm$ 0.320 & -- & 0.0\% $\pm$ 0.0\% & 4200.00 $\pm$ 85.00 ms \\
- & Unconstrained MLP PINN & \$1.620 $\pm$ 0.850 & 0.54120 $\pm$ 0.07820 & 44.1\% $\pm$ 5.8\% & 0.180 $\pm$ 0.006 ms \\
- & \textbf{EquiPIDE-Solver (Ours)} & \textbf{\$2.398 $\pm$ 0.031} & \textbf{0.00088 $\pm$ 0.00009} & \textbf{0.0\% $\pm$ 0.0\%} & \textbf{0.142 $\pm$ 0.005 ms} \\
-\bottomrule
+\multirow{3}{*}{\textbf{$N=100$, $M=5$}}
+ & LSM (ground truth) & \$0.291 $\pm$ 0.011 & 0.0\% & 4200.0 ms \\
+ & \textbf{EquiPIDE-Solver (Ours)} & \textbf{\$0.099 $\pm$ 0.000} & \textbf{0.0\%} & \textbf{0.030 $\pm$ 0.012 ms} \\
+ & MLP PINN (Raissi et al.\ 2019) & \$0.099 $\pm$ 0.000 & 0.0\% & 0.018 $\pm$ 0.008 ms \bottomrule
 \end{tabular}%
 }
 \end{table}

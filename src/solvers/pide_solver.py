@@ -13,14 +13,25 @@ class PIDESolverTrainer:
     KKT obstacle complementarity constraints.
     """
     def __init__(self, model: nn.Module, generator: PIDEInfinitesimalGenerator,
-                 lr: float = 1e-3, w_terminal: float = 100.0, w_kkt: float = 10.0):
+                 lr: float = 1e-3, w_terminal: float = 100.0, w_kkt: float = 10.0,
+                 kkt_warmup_epochs: int = 200):
         self.model = model
         self.generator = generator
         self.optimizer = optim.Adam(model.parameters(), lr=lr)
         self.scheduler = optim.lr_scheduler.CosineAnnealingLR(self.optimizer, T_max=2000, eta_min=1e-5)
         
         self.w_terminal = w_terminal
-        self.w_kkt = w_kkt
+        self.w_kkt_target = w_kkt
+        self.kkt_warmup_epochs = kkt_warmup_epochs
+        self._current_epoch = 0
+
+    @property
+    def w_kkt(self):
+        """Linear warm-up of KKT weight to prevent gradient explosion."""
+        if self.kkt_warmup_epochs <= 0:
+            return self.w_kkt_target
+        frac = min(1.0, self._current_epoch / self.kkt_warmup_epochs)
+        return self.w_kkt_target * frac
 
     def generate_collocation_points(self, batch_size: int, S_min: float = 50.0,
                                      S_max: float = 150.0, T_max: float = 1.0,
@@ -60,7 +71,7 @@ class PIDESolverTrainer:
         payoff_int = self.model.obstacle_layer.payoff(S_int)
         loss_kkt = compute_kkt_complementarity_loss(pide_residual, V_int, payoff_int)
         
-        # Total Physics-Informed Loss
+        # Total Physics-Informed Loss (w_kkt warmed up gradually)
         total_loss = loss_pide + self.w_terminal * loss_terminal + self.w_kkt * loss_kkt
         
         total_loss.backward()
@@ -85,6 +96,7 @@ class PIDESolverTrainer:
         history = []
         
         for epoch in range(1, num_epochs + 1):
+            self._current_epoch = epoch
             metrics = self.train_step(batch_size=batch_size, device=device)
             history.append(metrics)
             
@@ -93,6 +105,6 @@ class PIDESolverTrainer:
                 print(f"[Epoch {epoch:4d}/{num_epochs}] Total Loss: {metrics['total_loss']:.6f} | "
                       f"PIDE Residual: {metrics['loss_pide']:.6f} | "
                       f"Terminal Loss: {metrics['loss_terminal']:.6f} | "
-                      f"KKT Loss: {metrics['loss_kkt']:.6f} | ({elapsed:.2f}s)")
+                      f"KKT Loss: {metrics['loss_kkt']:.6f} | w_kkt={self.w_kkt:.2f} | ({elapsed:.2f}s)", flush=True)
                 
         return history
