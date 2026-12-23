@@ -5,3 +5,22 @@ __pycache__/
 *.csv
 .DS_Store
 *.tex
+
+# === Auto Cleanup Rules ===
+internal_archive/scratch/
+internal_archive/figure_tests/
+internal_archive/manuscript/archive/
+internal_archive/pre_cleanup_inventory.md
+internal_archive/theory/
+experiments/scratch/
+bin/*.exe
+*.pth
+.agents/
+roadmap.md
+BUILD_REPORT.txt
+*.aux
+*.bbl
+*.out
+*.log
+*_log.txt
+._*
